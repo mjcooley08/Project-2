@@ -91,9 +91,9 @@ class Ui_MainWindow(object):
         self.none = QtWidgets.QWidget()
         self.none.setObjectName("none")
         self.points_options.addWidget(self.none)
-        self.not_date = QtWidgets.QWidget()
-        self.not_date.setObjectName("not_date")
-        self.no_date_text = QtWidgets.QLabel(parent=self.not_date)
+        self.no_date = QtWidgets.QWidget()
+        self.no_date.setObjectName("no_date")
+        self.no_date_text = QtWidgets.QLabel(parent=self.no_date)
         self.no_date_text.setGeometry(QtCore.QRect(120, 60, 371, 71))
         font = QtGui.QFont()
         font.setFamily("Century")
@@ -101,7 +101,7 @@ class Ui_MainWindow(object):
         self.no_date_text.setFont(font)
         self.no_date_text.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.no_date_text.setObjectName("no_date_text")
-        self.points_options.addWidget(self.not_date)
+        self.points_options.addWidget(self.no_date)
         self.ten_points = QtWidgets.QWidget()
         self.ten_points.setObjectName("ten_points")
         self.ten_points_text = QtWidgets.QLabel(parent=self.ten_points)
@@ -146,16 +146,26 @@ class Ui_MainWindow(object):
         self.wrong_answer_text.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.wrong_answer_text.setObjectName("wrong_answer_text")
         self.points_options.addWidget(self.wrong_answer)
-        self.submit_answer_button = QtWidgets.QPushButton(parent=self.question_page)
-        self.submit_answer_button.setGeometry(QtCore.QRect(690, 270, 161, 61))
+        self.submit_button = QtWidgets.QPushButton(parent=self.question_page)
+        self.submit_button.setGeometry(QtCore.QRect(690, 270, 161, 61))
         font = QtGui.QFont()
         font.setFamily("Ebrima")
         font.setPointSize(20)
         font.setBold(False)
         font.setWeight(50)
-        self.submit_answer_button.setFont(font)
-        self.submit_answer_button.setStyleSheet("background-color: #f4f2eb")
-        self.submit_answer_button.setObjectName("submit_answer_button")
+        self.submit_button.setFont(font)
+        self.submit_button.setStyleSheet("background-color: #f4f2eb")
+        self.submit_button.setObjectName("submit_button")
+        self.quit_button = QtWidgets.QPushButton(parent=self.question_page)
+        self.quit_button.setGeometry(QtCore.QRect(10, 10, 91, 61))
+        font = QtGui.QFont()
+        font.setFamily("Ebrima")
+        font.setPointSize(20)
+        font.setBold(False)
+        font.setWeight(50)
+        self.quit_button.setFont(font)
+        self.quit_button.setStyleSheet("background-color: #f4f2eb")
+        self.quit_button.setObjectName("quit_button")
         self.page_options.addWidget(self.question_page)
         self.game_won = QtWidgets.QWidget()
         self.game_won.setObjectName("game_won")
@@ -167,16 +177,16 @@ class Ui_MainWindow(object):
         self.game_won_text.setFont(font)
         self.game_won_text.setAlignment(QtCore.Qt.AlignmentFlag.AlignHCenter|QtCore.Qt.AlignmentFlag.AlignTop)
         self.game_won_text.setObjectName("game_won_text")
-        self.title_page_button = QtWidgets.QPushButton(parent=self.game_won)
-        self.title_page_button.setGeometry(QtCore.QRect(350, 410, 271, 131))
+        self.title_button = QtWidgets.QPushButton(parent=self.game_won)
+        self.title_button.setGeometry(QtCore.QRect(350, 410, 271, 131))
         font = QtGui.QFont()
         font.setFamily("Ebrima")
         font.setPointSize(30)
         font.setBold(True)
         font.setWeight(75)
-        self.title_page_button.setFont(font)
-        self.title_page_button.setStyleSheet("background-color: #f4f2eb;")
-        self.title_page_button.setObjectName("title_page_button")
+        self.title_button.setFont(font)
+        self.title_button.setStyleSheet("background-color: #f4f2eb;")
+        self.title_button.setObjectName("title_button")
         self.page_options.addWidget(self.game_won)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
@@ -189,7 +199,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
         self.page_options.setCurrentIndex(0)
-        self.points_options.setCurrentIndex(0)
+        self.points_options.setCurrentIndex(2)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
     def retranslateUi(self, MainWindow):
@@ -208,7 +218,7 @@ class Ui_MainWindow(object):
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "</style></head><body style=\" font-family:\'Century\'; font-size:20pt; font-weight:400; font-style:normal;\">\n"
-"<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:600;\">Question #10:</span></p>\n"
+"<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:600;\">Question 1/10:</span></p>\n"
 "<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">Question goes here. Ex: What year was the declaration of independence signed?</p></body></html>"))
         self.answer_text.setText(_translate("MainWindow", "ANSWER:"))
         self.no_date_text.setText(_translate("MainWindow", "You have to put in a date!"))
@@ -221,14 +231,15 @@ class Ui_MainWindow(object):
 "You still got a point, though!"))
         self.wrong_answer_text.setText(_translate("MainWindow", "That date is incorrect!\n"
 "The correct date is (date)."))
-        self.submit_answer_button.setText(_translate("MainWindow", "SUBMIT"))
+        self.submit_button.setText(_translate("MainWindow", "SUBMIT"))
+        self.quit_button.setText(_translate("MainWindow", "QUIT"))
         self.game_won_text.setText(_translate("MainWindow", "CONGRATULATIONS!\n"
 "You have finished the game!\n"
 " You earned (points) out of\n"
 "100 possible points!\n"
 "Press the button to go\n"
 "back to the title page!"))
-        self.title_page_button.setText(_translate("MainWindow", "TITLE"))
+        self.title_button.setText(_translate("MainWindow", "TITLE"))
 
 
 if __name__ == "__main__":

@@ -8,11 +8,12 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.setupUi(self)
         self.__score = 0
         self.__possible_points = 100
-        self.start_button.clicked.connect(lambda: self.start)
-        self.submit_answer_button.clicked.connect(lambda: self.submit())
-        self.title_page_button.clicked.connect(lambda: self.title())
+        self.start_button.clicked.connect(lambda: self.start())
+        self.submit_button.clicked.connect(lambda: self.submit())
+        self.quit_button.clicked.connect(lambda: self.title())
+        self.title_button.clicked.connect(lambda: self.title())
     def start(self):
-        self.page_options.setcurrentWidget(self.question_page)
+        self.page_options.setCurrentWidget(self.question_page)
         '''
         should take player to question page
         '''
@@ -27,5 +28,6 @@ class Logic(QMainWindow, Ui_MainWindow):
     def title(self):
         pass
         '''
-        should take player to title page.
+        should take player to title page. 
+        should set score to 0. 
         '''
