@@ -14,9 +14,6 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.title_button.clicked.connect(lambda: self.title())
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
-        '''
-        should take player to question page
-        '''
     def submit(self):
         pass
         '''
@@ -26,8 +23,5 @@ class Logic(QMainWindow, Ui_MainWindow):
         once 10 questions have been answered, go to end page.
         '''
     def title(self):
-        pass
-        '''
-        should take player to title page. 
-        should set score to 0. 
-        '''
+        self.page_options.setCurrentWidget(self.title_page)
+        self.__score = 0
