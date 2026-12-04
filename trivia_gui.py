@@ -27,7 +27,7 @@ class Ui_MainWindow(object):
         self.title_page = QtWidgets.QWidget()
         self.title_page.setObjectName("title_page")
         self.name_text = QtWidgets.QLabel(parent=self.title_page)
-        self.name_text.setGeometry(QtCore.QRect(270, 40, 450, 80))
+        self.name_text.setGeometry(QtCore.QRect(250, 40, 501, 80))
         font = QtGui.QFont()
         font.setFamily("Century")
         font.setPointSize(40)
@@ -178,7 +178,7 @@ class Ui_MainWindow(object):
         self.game_won_text.setAlignment(QtCore.Qt.AlignmentFlag.AlignHCenter|QtCore.Qt.AlignmentFlag.AlignTop)
         self.game_won_text.setObjectName("game_won_text")
         self.title_button = QtWidgets.QPushButton(parent=self.game_won)
-        self.title_button.setGeometry(QtCore.QRect(350, 410, 271, 131))
+        self.title_button.setGeometry(QtCore.QRect(360, 410, 271, 131))
         font = QtGui.QFont()
         font.setFamily("Ebrima")
         font.setPointSize(30)
@@ -205,7 +205,7 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.name_text.setText(_translate("MainWindow", "TIMELINE"))
+        self.name_text.setText(_translate("MainWindow", "WHAT YEAR..."))
         self.desc_text.setText(_translate("MainWindow", "The trivia game where you have to guess the year a historical event took place\n"
 "\n"
 "If your answer is exact, you get 10 points\n"
@@ -236,7 +236,7 @@ class Ui_MainWindow(object):
         self.game_won_text.setText(_translate("MainWindow", "CONGRATULATIONS!\n"
 "You have finished the game!\n"
 " You earned (points) out of\n"
-"(total_points) possible points!\n"
+"100 possible points!\n"
 "Press the button to go\n"
 "back to the title page!"))
         self.title_button.setText(_translate("MainWindow", "TITLE"))
