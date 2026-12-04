@@ -18,12 +18,12 @@ class Ui_MainWindow(object):
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setStyleSheet("background-color: #ffcccc;")
         self.centralwidget.setObjectName("centralwidget")
-        self.stackedWidget = QtWidgets.QStackedWidget(parent=self.centralwidget)
-        self.stackedWidget.setGeometry(QtCore.QRect(0, 0, 970, 640))
-        self.stackedWidget.setMinimumSize(QtCore.QSize(970, 640))
-        self.stackedWidget.setMaximumSize(QtCore.QSize(970, 640))
-        self.stackedWidget.setStyleSheet("color: #341139;")
-        self.stackedWidget.setObjectName("page_options")
+        self.page_options = QtWidgets.QStackedWidget(parent=self.centralwidget)
+        self.page_options.setGeometry(QtCore.QRect(0, 0, 970, 640))
+        self.page_options.setMinimumSize(QtCore.QSize(970, 640))
+        self.page_options.setMaximumSize(QtCore.QSize(970, 640))
+        self.page_options.setStyleSheet("color: #341139;")
+        self.page_options.setObjectName("page_options")
         self.title_page = QtWidgets.QWidget()
         self.title_page.setObjectName("title_page")
         self.name_text = QtWidgets.QLabel(parent=self.title_page)
@@ -54,7 +54,7 @@ class Ui_MainWindow(object):
         self.start_button.setFont(font)
         self.start_button.setStyleSheet("background-color: #f4f2eb;")
         self.start_button.setObjectName("start_button")
-        self.stackedWidget.addWidget(self.title_page)
+        self.page_options.addWidget(self.title_page)
         self.question_page = QtWidgets.QWidget()
         self.question_page.setObjectName("question_page")
         self.question_text = QtWidgets.QTextBrowser(parent=self.question_page)
@@ -156,7 +156,7 @@ class Ui_MainWindow(object):
         self.submit_answer_button.setFont(font)
         self.submit_answer_button.setStyleSheet("background-color: #f4f2eb")
         self.submit_answer_button.setObjectName("submit_answer_button")
-        self.stackedWidget.addWidget(self.question_page)
+        self.page_options.addWidget(self.question_page)
         self.game_won = QtWidgets.QWidget()
         self.game_won.setObjectName("game_won")
         self.game_won_text = QtWidgets.QLabel(parent=self.game_won)
@@ -177,7 +177,7 @@ class Ui_MainWindow(object):
         self.title_page_button.setFont(font)
         self.title_page_button.setStyleSheet("background-color: #f4f2eb;")
         self.title_page_button.setObjectName("title_page_button")
-        self.stackedWidget.addWidget(self.game_won)
+        self.page_options.addWidget(self.game_won)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 980, 26))
@@ -188,8 +188,8 @@ class Ui_MainWindow(object):
         MainWindow.setStatusBar(self.statusbar)
 
         self.retranslateUi(MainWindow)
-        self.stackedWidget.setCurrentIndex(0)
-        self.points_options.setCurrentIndex(3)
+        self.page_options.setCurrentIndex(0)
+        self.points_options.setCurrentIndex(0)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
     def retranslateUi(self, MainWindow):
@@ -208,7 +208,7 @@ class Ui_MainWindow(object):
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "</style></head><body style=\" font-family:\'Century\'; font-size:20pt; font-weight:400; font-style:normal;\">\n"
-"<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:600;\">Question #:</span></p>\n"
+"<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:600;\">Question #10:</span></p>\n"
 "<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">Question goes here. Ex: What year was the declaration of independence signed?</p></body></html>"))
         self.answer_text.setText(_translate("MainWindow", "ANSWER:"))
         self.no_date_text.setText(_translate("MainWindow", "You have to put in a date!"))
@@ -225,7 +225,7 @@ class Ui_MainWindow(object):
         self.game_won_text.setText(_translate("MainWindow", "CONGRATULATIONS!\n"
 "You have finished the game!\n"
 " You earned (points) out of\n"
-"(total_points) possible points!\n"
+"100 possible points!\n"
 "Press the button to go\n"
 "back to the title page!"))
         self.title_page_button.setText(_translate("MainWindow", "TITLE"))
