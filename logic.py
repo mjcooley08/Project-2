@@ -7,14 +7,14 @@ class Logic(QMainWindow, Ui_MainWindow):
         super().__init__()
         self.setupUi(self)
         self.__score = 0
+        self.__possible_points = 100
         self.start_button.clicked.connect(lambda: self.start)
         self.submit_answer_button.clicked.connect(lambda: self.submit())
         self.title_page_button.clicked.connect(lambda: self.title())
     def start(self):
-        pass
+        self.page_options.setcurrentWidget(self.question_page)
         '''
         should take player to question page
-        set score to zero.
         '''
     def submit(self):
         pass

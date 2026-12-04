@@ -23,7 +23,7 @@ class Ui_MainWindow(object):
         self.stackedWidget.setMinimumSize(QtCore.QSize(970, 640))
         self.stackedWidget.setMaximumSize(QtCore.QSize(970, 640))
         self.stackedWidget.setStyleSheet("color: #341139;")
-        self.stackedWidget.setObjectName("stackedWidget")
+        self.stackedWidget.setObjectName("page_options")
         self.title_page = QtWidgets.QWidget()
         self.title_page.setObjectName("title_page")
         self.name_text = QtWidgets.QLabel(parent=self.title_page)
