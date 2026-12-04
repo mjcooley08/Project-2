@@ -91,9 +91,9 @@ class Ui_MainWindow(object):
         self.none = QtWidgets.QWidget()
         self.none.setObjectName("none")
         self.points_options.addWidget(self.none)
-        self.no_date = QtWidgets.QWidget()
-        self.no_date.setObjectName("no_date")
-        self.no_date_text = QtWidgets.QLabel(parent=self.no_date)
+        self.not_date = QtWidgets.QWidget()
+        self.not_date.setObjectName("not_date")
+        self.no_date_text = QtWidgets.QLabel(parent=self.not_date)
         self.no_date_text.setGeometry(QtCore.QRect(120, 60, 371, 71))
         font = QtGui.QFont()
         font.setFamily("Century")
@@ -101,7 +101,7 @@ class Ui_MainWindow(object):
         self.no_date_text.setFont(font)
         self.no_date_text.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.no_date_text.setObjectName("no_date_text")
-        self.points_options.addWidget(self.no_date)
+        self.points_options.addWidget(self.not_date)
         self.ten_points = QtWidgets.QWidget()
         self.ten_points.setObjectName("ten_points")
         self.ten_points_text = QtWidgets.QLabel(parent=self.ten_points)
@@ -157,7 +157,7 @@ class Ui_MainWindow(object):
         self.submit_button.setStyleSheet("background-color: #f4f2eb")
         self.submit_button.setObjectName("submit_button")
         self.quit_button = QtWidgets.QPushButton(parent=self.question_page)
-        self.quit_button.setGeometry(QtCore.QRect(10, 10, 91, 61))
+        self.quit_button.setGeometry(QtCore.QRect(10, 10, 101, 71))
         font = QtGui.QFont()
         font.setFamily("Ebrima")
         font.setPointSize(20)
@@ -199,7 +199,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
         self.page_options.setCurrentIndex(0)
-        self.points_options.setCurrentIndex(2)
+        self.points_options.setCurrentIndex(0)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
     def retranslateUi(self, MainWindow):
@@ -236,7 +236,7 @@ class Ui_MainWindow(object):
         self.game_won_text.setText(_translate("MainWindow", "CONGRATULATIONS!\n"
 "You have finished the game!\n"
 " You earned (points) out of\n"
-"100 possible points!\n"
+"(total_points) possible points!\n"
 "Press the button to go\n"
 "back to the title page!"))
         self.title_button.setText(_translate("MainWindow", "TITLE"))

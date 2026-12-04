@@ -17,6 +17,7 @@ class Logic(QMainWindow, Ui_MainWindow):
     def submit(self):
         pass
         '''
+        should give error message if not a date (not numbers, or longer than 4 digits.
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
         show different text based on answer and number of points.
         should change the question. should be random.
