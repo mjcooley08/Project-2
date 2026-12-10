@@ -18,7 +18,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.title_button.clicked.connect(lambda: self.title())
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
-        # should show question 1. should be random.
+        #TODO should show question 1. should be random.
     def submit(self):
         answer = self.answer_input.text()
         if answer.isdigit() == False or len(answer) > 4:
