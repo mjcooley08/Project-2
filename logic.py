@@ -18,7 +18,6 @@ class Logic(QMainWindow, Ui_MainWindow):
             question = row['Questions']
             answer = row['Date']
             self.__question_dict[question] = answer
-        print(self.__question_dict)
         self.__question_file.close()
         self.start_button.clicked.connect(lambda: self.start())
         self.submit_button.clicked.connect(lambda: self.submit())
@@ -27,7 +26,7 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
-        question_one = random.choice(self.__question_list)
+        question_one = random.choice(list(self.__question_dict.keys()))
         self.question_text.setText(f'Question {self.__question_num}/10\n'
                                     f'{question_one}')
     def submit(self):
@@ -38,9 +37,9 @@ class Logic(QMainWindow, Ui_MainWindow):
             return #TODO Make this a try/except block
         self.answer_input.clear()
         if question_num <= self.__num_questions:
-            question = random.choice(self.__question_list)
+            new_question = random.choice(list(self.__question_dict.keys()))
             self.question_text.setText(f'Question {self.__question_num}/10\n'
-                                        f'{question}')
+                                        f'{new_question}')
             question_num += 1
         '''
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
