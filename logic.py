@@ -35,10 +35,10 @@ class Logic(QMainWindow, Ui_MainWindow):
         answer = self.answer_input.text()
         if answer.isdigit() == False or len(answer) > 4:
             self.points_options.setCurrentWidget(self.not_date)
-            self.answer_input.clear()
             return #TODO Make this a try/except block
         answer = int(answer)
         self.answer_input.clear()
+        self.points_options.setCurrentWidget(self.none)
         difference = abs(answer - self.__q_answer) #googled abs function.
         if answer == self.__q_answer:
             self.points_options.setCurrentWidget(self.ten_points)
@@ -61,13 +61,9 @@ class Logic(QMainWindow, Ui_MainWindow):
                                            f"The correct date is {self.__q_answer}.")
         self.__used_questions.append(self.__question)
         self.__question_num = self.__question_num + 1
-        while self.__question in self.__used_questions:
-            self.__question = random.choice(list(self.__question_dict.keys()))
-            self.__q_answer = int(self.__question_dict[self.__question])
-
-            self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
-                                       f'{self.__question}')
         if self.__question_num <= self.__num_questions:
+            while self.__question in self.__used_questions:
+                self.__question = random.choice(list(self.__question_dict.keys()))
             self.__question = random.choice(list(self.__question_dict.keys()))
             self.__q_answer = int(self.__question_dict[self.__question])
 
@@ -92,3 +88,4 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.points_options.setCurrentWidget(self.none)
         self.answer_input.clear()
         self.__score = 0
+        self.__used_questions = []
