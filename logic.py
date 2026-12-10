@@ -49,8 +49,8 @@ class Logic(QMainWindow, Ui_MainWindow):
                                          f"You still got 5 points, though!")
             self.__score = self.__score + 5
         elif difference <= 100:
-            self.points_options.setCurrentWidget(self.one_points)
-            self.five_points_text.setText(f"That date is incorrect!\n"
+            self.points_options.setCurrentWidget(self.one_point)
+            self.one_point_text.setText(f"That date is incorrect!\n"
                                           f"The correct date is {self.__q_answer}.\n"
                                           f"You still got a point, though!")
             self.__score = self.__score + 1
@@ -58,20 +58,20 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.points_options.setCurrentWidget(self.wrong_answer)
             self.wrong_answer_text.setText(f"That date is incorrect!\n"
                                            f"The correct date is {self.__q_answer}.")
-        # self.__question_num = self.__question_num + 1
-        # if question_num <= self.__num_questions:
-        #     self.__question = random.choice(list(self.__question_dict.keys()))
-        #     self.__q_answer = int(self.__question_dict[self.__question])
-        #     self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
-        #                                 f'{self.__question}')
-        # else:
-        #     self.page_options.setCurrentWidget(self.game_won)
-        #     self.game_won_text.setText(f'CONGRATULATIONS!\n'
-        #                                 f"You have finished the game!\n"
-        #                                 f"You earned {self.__score} out of\n"
-        #                                 f"{self.__possible_points} possible points!\n"
-        #                                 f"Press the button to go\n"
-        #                                 f"back to the title page!")
+        self.__question_num = self.__question_num + 1
+        if self.__question_num <= self.__num_questions:
+            self.__question = random.choice(list(self.__question_dict.keys()))
+            self.__q_answer = int(self.__question_dict[self.__question])
+            self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
+                                        f'{self.__question}')
+        else:
+            self.page_options.setCurrentWidget(self.game_won)
+            self.game_won_text.setText(f'CONGRATULATIONS!\n'
+                                        f"You have finished the game!\n"
+                                        f"You earned {self.__score} out of\n"
+                                        f"{self.__possible_points} possible points!\n"
+                                        f"Press the button to go\n"
+                                        f"back to the title page!")
         '''
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
         show different text based on answer and number of points.
