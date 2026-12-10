@@ -35,4 +35,5 @@ class Logic(QMainWindow, Ui_MainWindow):
     def title(self):
         self.page_options.setCurrentWidget(self.title_page)
         self.points_options.setCurrentWidget(self.none)
+        self.answer_input.clear()
         self.__score = 0
