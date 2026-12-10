@@ -26,9 +26,9 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
-        # self.question_text.setText(f'Question {self.__question_num}/10\n'
-        #                            f'{self.__csv_reader['Questions']}')
-        #TODO should show question 1. should be random.
+        question_one = random.choice(self.__question_list)
+        self.question_text.setText(f'Question {self.__question_num}/10\n'
+                                    f'{question_one}')
     def submit(self):
         answer = self.answer_input.text()
         if answer.isdigit() == False or len(answer) > 4:
