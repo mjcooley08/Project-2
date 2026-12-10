@@ -9,6 +9,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.setupUi(self)
         self.__score = 0
         self.__possible_points = 100
+        self.__num_questions = 10
         self.start_button.clicked.connect(lambda: self.start())
         self.submit_button.clicked.connect(lambda: self.submit())
         self.quit_button.clicked.connect(lambda: self.title())
@@ -25,8 +26,10 @@ class Logic(QMainWindow, Ui_MainWindow):
         csv_reader = csv.DictReader
         self.answer_input.clear()
         question_file.close()
+        while i <= self.__num_questions:
+            for line in csv_reader:
+                pass
         '''
-        should give error message if not a date (not numbers, or longer than 4 digits.
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
         show different text based on answer and number of points.
         should change the question. should be random.
