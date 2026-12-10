@@ -13,11 +13,12 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.__question_num = 0
         self.__question_file = (open('trivia_questions.csv', 'r', newline=''))
         self.__csv_reader = csv.DictReader(self.__question_file)
-        self.__question_list = []
-        self.__answer_list = []
+        self.__question_dict = {}
         for row in self.__csv_reader:
-            self.__question_list.append(row['Questions'])
-            self.__answer_list.append(row['Date'])
+            question = row['Questions']
+            answer = row['Date']
+            self.__question_dict[question] = answer
+        print(self.__question_dict)
         self.__question_file.close()
         self.start_button.clicked.connect(lambda: self.start())
         self.submit_button.clicked.connect(lambda: self.submit())
@@ -35,7 +36,6 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.points_options.setCurrentWidget(self.not_date)
             self.answer_input.clear()
             return #TODO Make this a try/except block
-        int(answer)
         self.answer_input.clear()
         if question_num <= self.__num_questions:
             question = random.choice(self.__question_list)
