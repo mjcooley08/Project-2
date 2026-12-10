@@ -28,7 +28,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.__question_num = 1
         self.__question = random.choice(list(self.__question_dict.keys()))
         self.__q_answer = int(self.__question_dict[self.__question])
-        self.question_text.setText(f'Question {self.__question_num}/10\n'
+        self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
                                     f'{self.__question}')
     def submit(self):
         answer = self.answer_input.text()
@@ -41,20 +41,21 @@ class Logic(QMainWindow, Ui_MainWindow):
         difference = abs(answer - self.__q_answer) #googled abs function.
         if answer == self.__q_answer:
             self.points_options.setCurrentWidget(self.ten_points)
-            score = score + 10
+            self.__score = self.__score + 10
         elif difference <= 10:
             self.points_options.setCurrentWidget(self.five_points)
-            score = score + 5
+            self.__score = self.__score + 5
         elif difference <= 100:
             self.points_options.setCurrentWidget(self.one_points)
-            score = score + 1
+            self.__score = self.__score + 1
         else:
             self.points_options.setCurrentWidget(self.wrong_answer)
+        self.__question_num = self.__question_num + 1
         if question_num <= self.__num_questions:
-            new_question = random.choice(list(self.__question_dict.keys()))
-            self.question_text.setText(f'Question {self.__question_num}/10\n'
-                                        f'{new_question}')
-            question_num += 1
+            self.__question = random.choice(list(self.__question_dict.keys()))
+            self.__q_answer = int(self.__question_dict[self.__question])
+            self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
+                                        f'{self.__question}')
         '''
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
         show different text based on answer and number of points.
