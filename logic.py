@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import *
 from trivia_gui import *
 import random
+import csv
 
 class Logic(QMainWindow, Ui_MainWindow):
     def __init__(self):
@@ -15,13 +16,13 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
     def submit(self):
-        pass
+        csv_reader = csv.reader(open('trivia_questions.csvquestions.csv', 'r'))
         '''
         should give error message if not a date (not numbers, or longer than 4 digits.
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
         show different text based on answer and number of points.
         should change the question. should be random.
-        once 10 questions have been answered, go to end page.
+        once 10 questions have been answered, go to end page. show score
         '''
     def title(self):
         self.page_options.setCurrentWidget(self.title_page)
