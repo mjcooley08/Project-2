@@ -77,9 +77,6 @@ class Logic(QMainWindow, Ui_MainWindow):
                                         f"{self.__possible_points} possible points!\n"
                                         f"Press the button to go\n"
                                         f"back to the title page!")
-        '''
-        should change the question. should be random.
-        '''
     def title(self):
         self.page_options.setCurrentWidget(self.title_page)
         self.points_options.setCurrentWidget(self.none)
