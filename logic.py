@@ -19,6 +19,7 @@ class Logic(QMainWindow, Ui_MainWindow):
             answer = row['Date']
             self.__question_dict[question] = answer
         self.__question_file.close()
+        self.__used_questions = []
         self.start_button.clicked.connect(lambda: self.start())
         self.submit_button.clicked.connect(lambda: self.submit())
         self.quit_button.clicked.connect(lambda: self.title())
@@ -58,10 +59,18 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.points_options.setCurrentWidget(self.wrong_answer)
             self.wrong_answer_text.setText(f"That date is incorrect!\n"
                                            f"The correct date is {self.__q_answer}.")
+        self.__used_questions.append(self.__question)
         self.__question_num = self.__question_num + 1
+        while self.__question in self.__used_questions:
+            self.__question = random.choice(list(self.__question_dict.keys()))
+            self.__q_answer = int(self.__question_dict[self.__question])
+
+            self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
+                                       f'{self.__question}')
         if self.__question_num <= self.__num_questions:
             self.__question = random.choice(list(self.__question_dict.keys()))
             self.__q_answer = int(self.__question_dict[self.__question])
+
             self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
                                         f'{self.__question}')
         else:
