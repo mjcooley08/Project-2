@@ -28,6 +28,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
         self.__question = random.choice(list(self.__question_dict.keys()))
+        self.__used_questions.append(self.__question)
         self.__q_answer = int(self.__question_dict[self.__question])
         self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
                                     f'{self.__question}')
