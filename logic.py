@@ -26,16 +26,30 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
-        question_one = random.choice(list(self.__question_dict.keys()))
+        self.__question = random.choice(list(self.__question_dict.keys()))
+        self.__q_answer = int(self.__question_dict[self.__question])
         self.question_text.setText(f'Question {self.__question_num}/10\n'
-                                    f'{question_one}')
+                                    f'{self.__question}')
     def submit(self):
         answer = self.answer_input.text()
         if answer.isdigit() == False or len(answer) > 4:
             self.points_options.setCurrentWidget(self.not_date)
             self.answer_input.clear()
             return #TODO Make this a try/except block
+        answer = int(answer)
         self.answer_input.clear()
+        difference = abs(answer - self.__q_answer) #googled abs function.
+        if answer == self.__q_answer:
+            self.points_options.setCurrentWidget(self.ten_points)
+            score = score + 10
+        elif difference <= 10:
+            self.points_options.setCurrentWidget(self.five_points)
+            score = score + 5
+        elif difference <= 100:
+            self.points_options.setCurrentWidget(self.one_points)
+            score = score + 1
+        else:
+            self.points_options.setCurrentWidget(self.wrong_answer)
         if question_num <= self.__num_questions:
             new_question = random.choice(list(self.__question_dict.keys()))
             self.question_text.setText(f'Question {self.__question_num}/10\n'
