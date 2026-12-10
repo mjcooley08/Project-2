@@ -20,6 +20,7 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
+        self.question_text.setText()
         #TODO should show question 1. should be random.
     def submit(self):
         answer = self.answer_input.text()

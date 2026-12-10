@@ -57,14 +57,6 @@ class Ui_MainWindow(object):
         self.page_options.addWidget(self.title_page)
         self.question_page = QtWidgets.QWidget()
         self.question_page.setObjectName("question_page")
-        self.question_text = QtWidgets.QTextBrowser(parent=self.question_page)
-        self.question_text.setGeometry(QtCore.QRect(120, 40, 771, 221))
-        font = QtGui.QFont()
-        font.setFamily("Century")
-        font.setPointSize(20)
-        self.question_text.setFont(font)
-        self.question_text.setStyleSheet("background-color: #f4f2eb;")
-        self.question_text.setObjectName("question_text")
         self.answer_input = QtWidgets.QLineEdit(parent=self.question_page)
         self.answer_input.setGeometry(QtCore.QRect(320, 270, 111, 61))
         font = QtGui.QFont()
@@ -166,6 +158,15 @@ class Ui_MainWindow(object):
         self.quit_button.setFont(font)
         self.quit_button.setStyleSheet("background-color: #f4f2eb")
         self.quit_button.setObjectName("quit_button")
+        self.question_text = QtWidgets.QLabel(parent=self.question_page)
+        self.question_text.setGeometry(QtCore.QRect(120, 20, 770, 220))
+        font = QtGui.QFont()
+        font.setFamily("Century")
+        font.setPointSize(20)
+        self.question_text.setFont(font)
+        self.question_text.setStyleSheet("background-color: #f4f2eb")
+        self.question_text.setAlignment(QtCore.Qt.AlignmentFlag.AlignHCenter|QtCore.Qt.AlignmentFlag.AlignTop)
+        self.question_text.setObjectName("question_text")
         self.page_options.addWidget(self.question_page)
         self.game_won = QtWidgets.QWidget()
         self.game_won.setObjectName("game_won")
@@ -214,12 +215,6 @@ class Ui_MainWindow(object):
 "\n"
 "If your answer is within the same century, you get 1 point."))
         self.start_button.setText(_translate("MainWindow", "START"))
-        self.question_text.setHtml(_translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
-"<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\n"
-"p, li { white-space: pre-wrap; }\n"
-"</style></head><body style=\" font-family:\'Century\'; font-size:20pt; font-weight:400; font-style:normal;\">\n"
-"<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-weight:600;\">Question 1/10:</span></p>\n"
-"<p align=\"center\" style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">Question goes here. Ex: What year was the declaration of independence signed?</p></body></html>"))
         self.answer_text.setText(_translate("MainWindow", "ANSWER:"))
         self.no_date_text.setText(_translate("MainWindow", "You have to put in a date!"))
         self.ten_points_text.setText(_translate("MainWindow", "That is the correct date! You got 10 points!"))
@@ -233,6 +228,8 @@ class Ui_MainWindow(object):
 "The correct date is (date)."))
         self.submit_button.setText(_translate("MainWindow", "SUBMIT"))
         self.quit_button.setText(_translate("MainWindow", "QUIT"))
+        self.question_text.setText(_translate("MainWindow", "Question 1/10:\n"
+""))
         self.game_won_text.setText(_translate("MainWindow", "CONGRATULATIONS!\n"
 "You have finished the game!\n"
 " You earned (points) out of\n"
