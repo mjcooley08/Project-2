@@ -10,6 +10,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.__score = 0
         self.__possible_points = 100
         self.__num_questions = 10
+        self.__question_num = 0
         self.__question_file = (open('trivia_questions.csv', 'r'))
         self.__csv_reader = csv.DictReader
         self.start_button.clicked.connect(lambda: self.start())
@@ -18,6 +19,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.title_button.clicked.connect(lambda: self.title())
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
+        self.__question_num = 1
         #TODO should show question 1. should be random.
     def submit(self):
         answer = self.answer_input.text()
@@ -27,9 +29,9 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.__question_file.close()
             return
         self.answer_input.clear()
-        while i <= self.__num_questions:
+        while question_num <= self.__num_questions:
             for line in self.__csv_reader:
-                pass
+                question_num += 1
         self.__question_file.close()
         '''
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
