@@ -28,7 +28,6 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
         self.__question = random.choice(list(self.__question_dict.keys()))
-        self.__used_questions.append(self.__question)
         self.__q_answer = int(self.__question_dict[self.__question])
         self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
                                     f'{self.__question}')
@@ -65,7 +64,7 @@ class Logic(QMainWindow, Ui_MainWindow):
         if self.__question_num <= self.__num_questions:
             while self.__question in self.__used_questions:
                 self.__question = random.choice(list(self.__question_dict.keys()))
-            self.__question = random.choice(list(self.__question_dict.keys()))
+            # self.__question = random.choice(list(self.__question_dict.keys()))
             self.__q_answer = int(self.__question_dict[self.__question])
 
             self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
@@ -79,10 +78,7 @@ class Logic(QMainWindow, Ui_MainWindow):
                                         f"Press the button to go\n"
                                         f"back to the title page!")
         '''
-        should save answer. compare it to answer in csv file. add certain # of points based on answer.
-        show different text based on answer and number of points.
         should change the question. should be random.
-        once 10 questions have been answered, go to end page. show score
         '''
     def title(self):
         self.page_options.setCurrentWidget(self.title_page)
