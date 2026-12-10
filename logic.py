@@ -37,12 +37,11 @@ class Logic(QMainWindow, Ui_MainWindow):
             return #TODO Make this a try/except block
         int(answer)
         self.answer_input.clear()
-        while question_num <= self.__num_questions:
-            for row in self.__csv_reader:
-                question = random.choice(self.__question_list)
-                self.question_text.setText(f'Question {self.__question_num}/10\n'
-                                           f'{question}')
-                question_num += 1
+        if question_num <= self.__num_questions:
+            question = random.choice(self.__question_list)
+            self.question_text.setText(f'Question {self.__question_num}/10\n'
+                                        f'{question}')
+            question_num += 1
         '''
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
         show different text based on answer and number of points.
