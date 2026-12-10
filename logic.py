@@ -16,7 +16,7 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
     def submit(self):
-        csv_reader = csv.reader(open('trivia_questions.csvquestions.csv', 'r'))
+        csv_reader = csv.DictReader(open('trivia_questions.csv', 'r'))
         '''
         should give error message if not a date (not numbers, or longer than 4 digits.
         should save answer. compare it to answer in csv file. add certain # of points based on answer.
