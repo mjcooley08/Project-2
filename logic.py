@@ -20,7 +20,7 @@ class Logic(QMainWindow, Ui_MainWindow):
     def start(self):
         self.page_options.setCurrentWidget(self.question_page)
         self.__question_num = 1
-        self.question_text.setText()
+        #self.question_text.setText()
         #TODO should show question 1. should be random.
     def submit(self):
         answer = self.answer_input.text()
@@ -28,7 +28,8 @@ class Logic(QMainWindow, Ui_MainWindow):
             self.points_options.setCurrentWidget(self.not_date)
             self.answer_input.clear()
             self.__question_file.close()
-            return
+            return #TODO Make this a try/except block
+        int(answer)
         self.answer_input.clear()
         while question_num <= self.__num_questions:
             for line in self.__csv_reader:
