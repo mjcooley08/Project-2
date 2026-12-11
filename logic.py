@@ -48,11 +48,16 @@ class Logic(QMainWindow, Ui_MainWindow):
         It then changes the question. All questions are random and are not repeated,
         Once 10 questions have been answered, it takes the user to the end page and shows them their score.
         """
-        answer = self.answer_input.text()
-        if answer.isdigit() == False or len(answer) > 4:
+        answer = self.answer_input.text().strip()
+        # if answer.isdigit() == False or len(answer) > 4:
+        if len(answer) > 4:
             self.points_options.setCurrentWidget(self.not_date)
-            return #TODO Make this a try/except block
-        answer = int(answer)
+            return
+        try:
+            answer = int(answer)
+        except ValueError:
+            self.points_options.setCurrentWidget(self.not_date)
+            return
         self.answer_input.clear()
         self.points_options.setCurrentWidget(self.none)
         difference = abs(answer - self.__q_answer) #googled abs function.
@@ -104,8 +109,5 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.__score = 0
         self.__used_questions = []
 '''
-Docstrings
-type hinting
-exception handling/data validation
-data hiding, inheritance
+inheritance
 '''
