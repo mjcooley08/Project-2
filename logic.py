@@ -111,6 +111,3 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.answer_input.clear()
         self.__score = 0
         self.__used_questions = []
-'''
-inheritance
-'''
