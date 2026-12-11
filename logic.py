@@ -49,9 +49,6 @@ class Logic(QMainWindow, Ui_MainWindow):
         Once 10 questions have been answered, it takes the user to the end page and shows them their score.
         """
         answer = self.answer_input.text().strip()
-        if len(answer) > 4:
-            self.points_options.setCurrentWidget(self.not_date)
-            return
         try:
             if len(answer) > 4:
                 self.points_options.setCurrentWidget(self.not_date)
@@ -88,7 +85,6 @@ class Logic(QMainWindow, Ui_MainWindow):
             if self.__question_num <= self.__num_questions:
                 while self.__question in self.__used_questions:
                     self.__question = random.choice(list(self.__question_dict.keys()))
-                # self.__question = random.choice(list(self.__question_dict.keys()))
                 self.__q_answer = int(self.__question_dict[self.__question])
 
                 self.question_text.setText(f'Question {self.__question_num}/{self.__num_questions}\n'
